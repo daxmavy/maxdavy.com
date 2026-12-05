@@ -2,25 +2,25 @@
 title: Research
 description: My research interests and publications
 layout: research
-research_interests: >
-  I aim to produce research which meaningfully shifts how the research
-  community, public and policy-makers think about LLMs and AI more generally. My
-  focus is on forward-looking research which studies phenomena which seem likely
-  to occur within the next 1-2 years. I am currently early in my PhD and have
-  not decided on what area to specialise in.
+research_interests: |
+  My focus is on forward-looking research which studies phenomena which seem
+  likely to occur within the next 1-2 years.
 
+  I am currently interested in:
 
-  I am currently interested in training agents to explain themselves honestly
-  even when they are otherwise misaligned, the effect of AI on epistemic
-  practices, alignment science (especially whether the instrumental convergence
-  thesis is relevant to modern AI), and ways in which LLM-powered agents do not
-  act like rational agents.
+  - training agents to explain themselves honestly even when they are otherwise
+    misaligned
+  - the effect of AI on epistemic practices
+  - alignment science (especially whether the instrumental convergence thesis is
+    relevant to modern AI)
+  - ways in which LLM-powered agents do not act like rational agents
+  - the consequences of the fact that agents' context (and therefore their
+    perception of the world) can be arbitrarily manipulated
+  - whether and when misalignment propensity evaluations are useful
 
-
-  However, my research interests are not set in stone. I'm also interested in
-  monitorability, the exhaustiveness & implications of the persona selection
-  model, and many other topics. If it is novel or forward-looking, addresses an
-  important problem, and is related to AI safety, I am likely interested!
+  However, my research interests are not set in stone. If it is novel or
+  forward-looking, addresses an important problem, and is related to AI safety,
+  I am likely interested!
 publications:
   - title: The Missing Metrics in DSA Content Moderation Transparency
     date: 2026-01
