@@ -1,0 +1,162 @@
+/* Layout and look borrowed from https://potato.cheap by Taylor Troesh. */
+
+html * {
+  box-sizing: border-box;
+}
+body {
+  font-family: "Playpen Sans", cursive;
+  margin: 0;
+  line-height: 1.5;
+  background-color: #151515;
+  /* composition-notebook speckle, drawn with SVG noise */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.8)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.32' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 14 -7.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23111'/%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 320px;
+}
+h2,
+h3 {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 700;
+  margin: 0;
+  color: #fff;
+  text-shadow:
+    1px 2px 0 #000,
+    -3px 1px 0 #000,
+    -1px -1px 0 #000,
+    1px -1px 0 #000;
+}
+h1 {
+  font-family: "Rubik Doodle Shadow", sans-serif;
+  font-weight: 400;
+  margin: 1rem 0 0;
+  font-size: 3rem;
+  line-height: 1.15;
+  border-bottom: 3px dotted black;
+}
+h2 {
+  font-size: 2rem;
+  border-bottom: 1px dashed black;
+  max-width: 15rem;
+  margin-top: 2rem;
+}
+h3 {
+  font-size: 1.75rem;
+  margin-top: 1.5rem;
+}
+a {
+  text-decoration: none;
+}
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+main {
+  border: 2px solid black;
+  margin: 2rem auto 10rem;
+  max-width: 45rem;
+  background-color: #fdfcf7;
+  /* faint paper grain */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  padding: 1rem 2rem 0;
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto;
+  grid-template-areas:
+    "article aside"
+    "footer footer";
+  column-gap: 2rem;
+}
+article {
+  min-width: 15rem;
+  grid-area: article;
+}
+aside {
+  grid-area: aside;
+  text-align: right;
+}
+aside ul {
+  padding-left: 0;
+}
+aside li {
+  list-style: none;
+}
+li {
+  list-style: square;
+}
+article ul {
+  margin-top: 2rem;
+}
+article li {
+  margin-bottom: 1rem;
+}
+blockquote {
+  margin-left: 1rem;
+}
+footer {
+  text-align: center;
+  margin-top: 10rem;
+  margin-bottom: 1rem;
+  grid-area: footer;
+}
+.photo {
+  display: block;
+  width: 100%;
+  max-width: 17rem;
+  height: auto;
+  margin-top: 1rem;
+  border: 2px solid black;
+}
+.date {
+  font-family: math;
+  font-size: 0.9rem;
+}
+article img {
+  max-width: 100%;
+  height: auto;
+}
+article {
+  overflow-wrap: break-word;
+}
+blockquote {
+  border-left: 3px dotted black;
+  padding-left: 1rem;
+}
+details {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+summary {
+  cursor: pointer;
+}
+.subscribe input,
+.subscribe button {
+  font: inherit;
+  padding: 0.25rem 0.5rem;
+  border: 2px solid black;
+  border-radius: 0;
+  background: #fff;
+  margin-top: 0.5rem;
+}
+.subscribe button {
+  cursor: pointer;
+}
+
+@media (max-width: 32rem) {
+  main {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1rem 0;
+  }
+  aside {
+    text-align: left;
+    order: -1;
+  }
+  aside li::before {
+    content: " ⚬ ";
+  }
+  aside li {
+    display: inline-block;
+  }
+}
