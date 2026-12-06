@@ -23,4 +23,5 @@ def test_build(tmp_path):
     assert not (out / "blog/posts/welcome").exists()  # drafts are not published
     post = (out / "blog/posts/debt-review/index.html").read_text()
     assert 'href="../../../style.css"' in post
+    assert "buttondown" not in post and "haunted me" not in post
     assert 'href="/' not in post and 'src="/' not in post

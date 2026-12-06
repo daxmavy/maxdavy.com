@@ -25,7 +25,6 @@ uv run --with pytest --with markdown --with pyyaml pytest tests
   that Google Doc on every deploy (`scripts/sync_gdoc.py`).
 - **Standalone pages**: `content/<name>/index.md`, listed in `PAGES` in `build.py`.
 - **Design**: `static/style.css`. Everything in `static/` is copied to the site as is.
-- **Newsletter form**: `SUBSCRIBE` in `build.py` (Buttondown).
 
 Posts are Markdown with footnotes (`[^1]`).
 
