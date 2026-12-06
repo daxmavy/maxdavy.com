@@ -142,9 +142,9 @@ PAGE = """<!doctype html>
           <li><a href="{up}#bio">bio</a></li>
           <li><a href="{up}blog/">blog</a></li>
           <li><a href="{up}tips/">tips</a></li>
-          <li><a href="https://scholar.google.com/citations?user=QS6E49AAAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a></li>
-          <li><a href="https://github.com/daxmavy">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/maxdavy/">LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=QS6E49AAAAAJ&amp;hl=en&amp;oi=ao">google scholar</a></li>
+          <li><a href="https://github.com/daxmavy">github</a></li>
+          <li><a href="https://www.linkedin.com/in/maxdavy/">linkedin</a></li>
         </ul>
       </aside>
       <article>

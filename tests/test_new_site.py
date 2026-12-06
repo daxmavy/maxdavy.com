@@ -14,7 +14,7 @@ def test_build(tmp_path):
     assert home.index('#research">research') < home.index('#bio">bio')
     assert "♥" not in home
     assert home.index('<h2 id="research">') < home.index('<h2 id="bio">')
-    assert home.index('tips/">tips') < home.index("Google Scholar") < home.index("<article>")
+    assert home.index('tips/">tips') < home.index("google scholar") < home.index("<article>")
     assert "Thoughts on research" not in (out / "blog/index.html").read_text()
     for page in ["blog/index.html", "tips/index.html", "blog/posts/debt-review/index.html",
                  "tips/msc-advice/index.html", "maximalism/index.html", "bio/index.html", "max.jpg"]:
