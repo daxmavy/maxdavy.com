@@ -32,7 +32,7 @@ SUBSCRIBE = """
 </form>
 """
 SECTIONS = {
-    "blog": ("Blog", "Thoughts on research, writing, and ideas.", "blog/posts/", SUBSCRIBE),
+    "blog": ("Blog", "", "blog/posts/", SUBSCRIBE),
     "tips": ("Tips", "Opinionated advice, mostly for students.", "tips/", ""),
 }
 
@@ -42,9 +42,6 @@ REDIRECTS = {"bio/": "#bio", "research/": "#research"}
 HOME = """
 <img class="photo" src="{up}max.jpg" width="900" height="1200" alt="Max Davy standing under a flowering magnolia tree in a garden">
 <h1>{name}</h1>
-<p>Oxford Internet Institute, University of Oxford</p>
-<p><a href="https://scholar.google.com/citations?user=QS6E49AAAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a> ⚬ <a href="https://github.com/daxmavy">GitHub</a> ⚬ <a href="https://www.linkedin.com/in/maxdavy/">LinkedIn</a></p>
-
 <p>Hi, I’m Max! I’m studying a DPhil in Social Data Science at the Oxford Internet Institute in the University of Oxford. I’m supervised by <a href="https://paulrottger.com/">Paul Röttger</a>, <a href="https://www.oii.ox.ac.uk/people/profiles/scott-hale/">Scott Hale</a> and <a href="https://www.jakobfoerster.com/">Jakob Foerster</a>. I am supported by the <a href="https://www.oii.ox.ac.uk/about/giving/the-shirley-scholars-fund/">Shirley Scholarship</a> and a studentship from the <a href="https://bold-lab.ai/">BOLD lab</a>.</p>
 <p>LLM-powered agentic systems are proliferating. We do not know enough about what the world might look like in five years, what we want it to look like, or how we can get there. I aim to produce technical research and evaluations which meaningfully improve our collective ability to guide these changes positively.</p>
 <p>I enjoy board games, trivia, rowing, watching Only Connect and chasing down dog owners on the street to say hi to their dogs! I also have a large range of intellectual interests (<a href="#random-interests">list here</a>) that I am trying to avoid being distracted by.</p>
@@ -54,24 +51,6 @@ HOME = """
   <li>You’ve spotted a mistake in my work / have other feedback (<a href="https://forms.gle/53B2FzPFPJfiPNtEA">anonymous feedback form</a>)</li>
   <li>You want advice on applying to Oxford DPhil or MSc programmes (especially if you’re coming from a non-traditional background and/or did not go to a fancy university for undergraduate) &mdash; see my <a href="{up}tips/">tips</a></li>
   <li>You have a friendly dog in the Oxford area in need of a walk or a scratch</li>
-</ul>
-
-<h2 id="bio">bio</h2>
-<p><em>Last updated 2026-09-12</em></p>
-<p>I studied a <strong>Bachelors of Science (Advanced Mathematics)</strong>, double-majoring in Mathematics and Computer Science at the University of Sydney, including an <strong>Honours year in Applied Mathematics</strong> (translation for non-Australians: this is an additional research year tacked onto the end of an undergraduate degree). My Honours thesis was on Discrete Morse Theory.<sup><a href="#fn1">1</a></sup></p>
-<p>I then worked for ~5 years, first at Atlassian (in their Ecosystem team), and then at Canva (in their Trust &amp; Safety team). I had a great time and learned a lot about how to solve real-world problems with data at scale, and how to get stuff done.</p>
-<p>However, the academic itch never left, so I studied a <strong>MSc in Social Data Science</strong> at the University of Oxford. I was lucky enough to get into the <strong>DPhil in Social Data Science</strong>, supported by the <a href="https://www.oii.ox.ac.uk/about/giving/the-shirley-scholars-fund/">Shirley Scholarship</a> (from the OII) and the <a href="https://bold-lab.ai/">BOLD Lab</a>. I will start in Oct 2026, and am part of Exeter College.</p>
-<p>Effective altruism has influenced me for a long time, primarily because it takes seriously the imperative for people to do good with their life (especially those with more resources), and to try to do so in a carefully considered manner. I think AI is likely to be transformative. It is important for it to go well, and I am concerned that capability gains are outstripping safety gains.</p>
-<p>Some quick takes:</p>
-<ul>
-  <li>My theory of change is that independent<sup><a href="#fn2">2</a></sup> and high-quality safety research and evaluations can a) make a co-ordinated slowdown more likely, b) make AI safer, and c) improve the quality and efficacy of regulations.</li>
-  <li>I do not think that addressing already-realised harms and possible future harms are mutually exclusive or in conflict except in some rare edge cases.</li>
-  <li>I think that the ‘we are in a great power struggle with China and thus need to kick off the arms race and throw safety to the wind’ argument is dangerous for many reasons, and I have been quite shocked by the seeming consensus among American elites (of all political persuasions) on this point.</li>
-</ul>
-<h3 id="contact">contact</h3>
-<ul>
-  <li>Personal: {{firstname}}.{{lastname}}98@gmail.com</li>
-  <li>Oxford email: {{firstname}}.{{lastname}}@oii.ox.ac.uk</li>
 </ul>
 
 <h2 id="research">research</h2>
@@ -103,7 +82,7 @@ HOME = """
   <li>2026: Lyceum (~£700)</li>
   <li>2026: Mercor (~50k USD)</li>
 </ul>
-<p>All of my funding sources are disclosed above. External funding does not dictate what topics I pursue.<sup><a href="#fn3">3</a></sup></p>
+<p>All of my funding sources are disclosed above. External funding does not dictate what topics I pursue.<sup><a href="#fn1">1</a></sup></p>
 <p>Please reach out if you’d like to collaborate on exciting and impactful research, and/or provide support!</p>
 
 <h3 id="random-interests">random interests</h3>
@@ -124,11 +103,22 @@ HOME = """
   <li>What is the possible social justification for credit cards with interest rates as the primary revenue driver (spoiler: I don’t think there is one)</li>
 </ul>
 
+<h2 id="bio">bio</h2>
+<p><em>Last updated 2026-09-12</em></p>
+<p>I studied a <strong>Bachelors of Science (Advanced Mathematics)</strong>, double-majoring in Mathematics and Computer Science at the University of Sydney, including an <strong>Honours year in Applied Mathematics</strong> (translation for non-Australians: this is an additional research year tacked onto the end of an undergraduate degree). My Honours thesis was on Discrete Morse Theory.<sup><a href="#fn2">2</a></sup></p>
+<p>I then worked for ~5 years, first at Atlassian (in their Ecosystem team), and then at Canva (in their Trust &amp; Safety team). I had a great time and learned a lot about how to solve real-world problems with data at scale, and how to get stuff done.</p>
+<p>However, the academic itch never left, so I studied a <strong>MSc in Social Data Science</strong> at the University of Oxford. I was lucky enough to get into the <strong>DPhil in Social Data Science</strong>, and recently started in Oct 2026. I am a member of Exeter College.</p>
+<p>Effective altruism has influenced me for a long time, primarily because it takes seriously the imperative for people to do good with their life (especially those with more resources), and to try to do so in a carefully considered manner. I am wary, however, of some recent developments in AI safety (such as a hawkish attitude towards China). See also <a href="{up}maximalism/">here</a>.</p>
+<h3 id="contact">contact</h3>
+<ul>
+  <li>Personal: {{firstname}}.{{lastname}}98@gmail.com</li>
+  <li>Oxford email: {{firstname}}.{{lastname}}@oii.ox.ac.uk</li>
+</ul>
+
 <hr>
 <ol class="date">
-  <li id="fn1">This provides a way to meaningfully define a gradient flow on a graph (yes, nodes and edges) so that powerful methods from smooth manifolds transfer across directly! If you have been successfully nerdsniped and have a maths background, <a href="https://radon.mat.univie.ac.at/~slc/s/s48forman.pdf">check this out</a>.</li>
-  <li id="fn2">I am wary of the <a href="{up}maximalism/">maximalist</a> and overly big-brained logics that can lead people to work inside frontier labs.</li>
-  <li id="fn3">In fact, it often enables me to pursue exciting topics that I’d otherwise be unable to investigate!</li>
+  <li id="fn1">In fact, it often enables me to pursue exciting topics that I’d otherwise be unable to investigate!</li>
+  <li id="fn2">This provides a way to meaningfully define a gradient flow on a graph (yes, nodes and edges) so that powerful methods from smooth manifolds transfer across directly! If you have been successfully nerdsniped and have a maths background, <a href="https://radon.mat.univie.ac.at/~slc/s/s48forman.pdf">check this out</a>.</li>
 </ol>
 """
 
@@ -152,6 +142,9 @@ PAGE = """<!doctype html>
           <li><a href="{up}#bio">bio</a></li>
           <li><a href="{up}blog/">blog</a></li>
           <li><a href="{up}tips/">tips</a></li>
+          <li><a href="https://scholar.google.com/citations?user=QS6E49AAAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a></li>
+          <li><a href="https://github.com/daxmavy">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/maxdavy/">LinkedIn</a></li>
         </ul>
       </aside>
       <article>
@@ -219,7 +212,7 @@ def build(out: Path) -> None:
                 redirect(out, f"{alias.strip('/')}/index.html", "{up}" + url)
             items.append(f'  <li><a href="{{up}}{url}">{meta["title"]}</a> <span class="date">{date}</span></li>')
         write(out, f"{slug}/index.html", f"{title} · {SITE_NAME}",
-              f"<h1>{slug}</h1>\n<p>{intro}</p>\n<ul>\n" + "\n".join(items) + '\n</ul>\n<p><a href="{up}">← home</a></p>')
+              f"<h1>{slug}</h1>\n" + (f"<p>{intro}</p>\n" if intro else "") + "<ul>\n" + "\n".join(items) + '\n</ul>\n<p><a href="{up}">← home</a></p>')
 
 
 if __name__ == "__main__":
