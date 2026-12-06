@@ -6,9 +6,10 @@
 
 Usage: uv run build.py [out_dir]
 
-Posts are markdown files with YAML front matter (title, date, optional aliases):
-content/blog/*.md, content/tips/*.md, and standalone pages in content/pages/*.md.
-The home page text is HOME below. Everything in static/ is copied as is.
+Posts are markdown files with YAML front matter (title, date, optional draft and
+aliases); SECTIONS says where each kind lives under content/. PAGES are standalone
+pages at content/<name>/index.md. The home page text is HOME below. Everything in
+static/ is copied as is.
 """
 import shutil
 import sys
@@ -21,7 +22,8 @@ ROOT = Path(__file__).parent
 SITE_NAME = "Max Davy"
 INSPIRATION = "https://potato.cheap"
 
-# section slug -> (title, intro, url prefix for its posts, html appended to each post)
+# section slug -> (title, intro, where its posts are under content/, url prefix for its posts,
+#                  html appended to each post)
 SUBSCRIBE = """
 <h3>subscribe</h3>
 <p>Get notified when I publish new posts. Unsubscribe anytime.</p>
@@ -32,12 +34,14 @@ SUBSCRIBE = """
 </form>
 """
 SECTIONS = {
-    "blog": ("Blog", "", "blog/posts/", SUBSCRIBE),
-    "tips": ("Tips", "Opinionated advice, mostly for students.", "tips/", ""),
+    "blog": ("Blog", "", "blog/posts/*.md", "blog/posts/", SUBSCRIBE),
+    "tips": ("Tips", "Opinionated advice, mostly for students.", "tips/*/index.md", "tips/", ""),
 }
 
+PAGES = ["maximalism"]
+
 # old address -> new address, for pages that became sections of the home page
-REDIRECTS = {"bio/": "#bio", "research/": "#research"}
+REDIRECTS = {"bio/": "#bio", "research/": "#research", "new/": ""}
 
 HOME = """
 <img class="photo" src="{up}max.jpg" width="900" height="1200" alt="Max Davy standing under a flowering magnolia tree in a garden">
@@ -192,14 +196,16 @@ def build(out: Path) -> None:
     for old, new in REDIRECTS.items():
         redirect(out, f"{old}index.html", "{up}" + new)
 
-    for path in sorted((ROOT / "content/pages").glob("*.md")):
-        meta, html = load(path)
+    for page in PAGES:
+        meta, html = load(ROOT / "content" / page / "index.md")
         heading = "" if meta.get("hide_title") else f"<h1>{meta['title']}</h1>\n"
-        write(out, f"{path.stem}/index.html", f"{meta['title']} · {SITE_NAME}",
+        write(out, f"{page}/index.html", f"{meta['title']} · {SITE_NAME}",
               f'{heading}{html}\n<p><a href="{{up}}">← home</a></p>')
 
-    for slug, (title, intro, prefix, extra) in SECTIONS.items():
-        posts = sorted(((*load(p), p.stem) for p in (ROOT / "content" / slug).glob("*.md")),
+    for slug, (title, intro, pattern, prefix, extra) in SECTIONS.items():
+        posts = ((*load(p), p.parent.name if p.stem == "index" else p.stem)
+                 for p in (ROOT / "content").glob(pattern))
+        posts = sorted((post for post in posts if not post[0].get("draft")),
                        key=lambda post: str(post[0]["date"]), reverse=True)
         items = []
         for meta, html, stem in posts:

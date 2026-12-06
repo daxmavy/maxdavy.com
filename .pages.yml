@@ -11,15 +11,6 @@ media:
   output: /images
 
 content:
-  - name: home
-    label: Home
-    type: file
-    path: content/_index.md
-    format: yaml-frontmatter
-    fields:
-      - { name: affiliation, type: string }
-      - { name: body, label: Text, type: rich-text, options: { format: markdown } }
-
   - name: msc-advice
     label: MSc advice
     type: file
@@ -29,27 +20,6 @@ content:
       - { name: title, type: string }
       - { name: description, type: string }
       - { name: body, label: Text, type: rich-text, options: { format: markdown } }
-
-  # Bio and Research use footnotes and Hugo shortcodes, which a WYSIWYG
-  # round-trip can mangle, so their text is edited as plain Markdown.
-  - name: bio
-    label: Bio
-    type: file
-    path: content/bio/index.md
-    format: yaml-frontmatter
-    fields:
-      - { name: title, type: string }
-      - { name: body, label: Text (Markdown), type: text }
-
-  - name: research
-    label: Research
-    type: file
-    path: content/research/index.md
-    format: yaml-frontmatter
-    fields:
-      - { name: research_interests, label: Research interests (Markdown), type: text }
-      - { name: random_interests, label: Random interests, type: string, list: true }
-      - { name: body, label: Text (Markdown), type: text }
 
   - name: maximalism
     label: Maximalism

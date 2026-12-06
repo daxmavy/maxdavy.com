@@ -27,32 +27,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Refresh pages written in Google Docs
         run: |
           python3 scripts/sync_gdoc.py content || echo "::warning::A Google Doc could not be fetched; the committed copy is published instead."
 
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: 'latest'
-          extended: true
-
-      - name: Build with Hugo
-        env:
-          HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
-          HUGO_ENVIRONMENT: production
-        run: |
-          hugo --minify
-
       - name: Setup uv
         uses: astral-sh/setup-uv@v5
 
-      - name: Build the new site as a preview at /new/
+      - name: Build the site
         run: |
-          uv run new-site/build.py public/new
+          uv run build.py public
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

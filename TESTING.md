@@ -35,10 +35,10 @@ This will verify:
 
 1. **Start local server**:
    ```bash
-   hugo server -D
+   uv run build.py && python3 -m http.server --directory dist
    ```
 
-2. **Open site**: Visit http://localhost:1313
+2. **Open site**: Visit http://localhost:8000
 
 3. **Subscribe with test email**:
    - Scroll to newsletter signup form
