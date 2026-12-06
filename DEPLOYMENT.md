@@ -1,6 +1,6 @@
 # Deployment
 
-The site is a Hugo build served by **GitHub Pages** at **https://maxdavy.com**,
+The site is built by `build.py` and served by **GitHub Pages** at **https://maxdavy.com**,
 with DNS and TLS fronted by **Cloudflare**.
 
 ```
@@ -8,7 +8,7 @@ git push origin main
       │
       ▼
 GitHub Actions (.github/workflows/deploy.yml)
-  hugo --minify  →  ./public  →  actions/deploy-pages
+  uv run build.py public  →  ./public  →  actions/deploy-pages
       │
       ▼
 GitHub Pages  ──(claims maxdavy.com via static/CNAME)──▶  https://maxdavy.com
@@ -30,8 +30,9 @@ Watch it with `gh run watch` or on the repository's **Actions** tab.
 ## Local preview
 
 ```bash
-hugo server -D
-# http://localhost:1313
+uv run build.py
+python3 -m http.server --directory dist
+# http://localhost:8000
 ```
 
 ## The pieces, and where they are configured
@@ -39,7 +40,6 @@ hugo server -D
 | Piece | Where | Notes |
 |---|---|---|
 | Custom domain | `static/CNAME` | Contains `maxdavy.com`. Deleting it un-claims the domain. |
-| Base URL | `hugo.toml` | `baseURL = 'https://maxdavy.com/'` |
 | Build & deploy | `.github/workflows/deploy.yml` | Pages source must be set to **GitHub Actions**, not "Deploy from a branch". |
 | DNS | Cloudflare | See below. |
 

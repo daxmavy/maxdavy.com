@@ -1,7 +1,6 @@
-# Hugo generated files
+# Built site
 public/
-resources/
-.hugo_build.lock
+dist/
 
 # OS files
 .DS_Store
