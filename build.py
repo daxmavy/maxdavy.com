@@ -47,7 +47,7 @@ HOME = """
 <img class="photo" src="{up}max.jpg" width="900" height="1200" alt="Max Davy standing under a flowering magnolia tree in a garden">
 <h1>{name}</h1>
 <p>Hi, I’m Max! I’m studying a DPhil in Social Data Science at the Oxford Internet Institute in the University of Oxford. I’m supervised by <a href="https://paulrottger.com/">Paul Röttger</a>, <a href="https://www.oii.ox.ac.uk/people/profiles/scott-hale/">Scott Hale</a> and <a href="https://www.jakobfoerster.com/">Jakob Foerster</a>. I am supported by the <a href="https://www.oii.ox.ac.uk/about/giving/the-shirley-scholars-fund/">Shirley Scholarship</a> and a studentship from the <a href="https://bold-lab.ai/">BOLD lab</a>.</p>
-<p>LLM-powered agentic systems are proliferating. We do not know enough about what the world might look like in five years, what we want it to look like, or how we can get there. I aim to produce technical research and evaluations which meaningfully improve our collective ability to guide these changes positively.</p>
+<p>LLM-powered agentic systems are proliferating and becoming more capable even as our ability to understand or control them is decreasing. We do not know enough about what the world might look like in five years, what we want it to look like, or how we can get there. I aim to produce technical research and evaluations which meaningfully improve our collective ability to guide these changes positively.</p>
 <p>I enjoy board games, trivia, rowing, watching Only Connect and chasing down dog owners on the street to say hi to their dogs! I also have a large range of intellectual interests (<a href="#random-interests">list here</a>) that I am trying to avoid being distracted by.</p>
 <p>Please reach out if:</p>
 <ul>
