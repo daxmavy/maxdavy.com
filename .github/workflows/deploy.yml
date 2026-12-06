@@ -47,6 +47,13 @@ jobs:
         run: |
           hugo --minify
 
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Build the new site as a preview at /new/
+        run: |
+          uv run new-site/build.py public/new
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
