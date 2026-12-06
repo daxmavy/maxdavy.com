@@ -22,20 +22,10 @@ ROOT = Path(__file__).parent
 SITE_NAME = "Max Davy"
 INSPIRATION = "https://potato.cheap"
 
-# section slug -> (title, intro, where its posts are under content/, url prefix for its posts,
-#                  html appended to each post)
-SUBSCRIBE = """
-<h3>subscribe</h3>
-<p>Get notified when I publish new posts. Unsubscribe anytime.</p>
-<form class="subscribe" action="https://buttondown.email/api/emails/embed-subscribe/daxmavy" method="post" target="_blank">
-  <label for="bd-email">Email address:</label>
-  <input type="email" name="email" id="bd-email" placeholder="you@example.com" required>
-  <button type="submit">Subscribe</button>
-</form>
-"""
+# section slug -> (title, intro, where its posts are under content/, url prefix for its posts)
 SECTIONS = {
-    "blog": ("Blog", "", "blog/posts/*.md", "blog/posts/", SUBSCRIBE),
-    "tips": ("Tips", "Opinionated advice, mostly for students.", "tips/*/index.md", "tips/", ""),
+    "blog": ("Blog", "", "blog/posts/*.md", "blog/posts/"),
+    "tips": ("Tips", "Opinionated advice, mostly for students.", "tips/*/index.md", "tips/"),
 }
 
 PAGES = ["maximalism"]
@@ -202,7 +192,7 @@ def build(out: Path) -> None:
         write(out, f"{page}/index.html", f"{meta['title']} · {SITE_NAME}",
               f'{heading}{html}\n<p><a href="{{up}}">← home</a></p>')
 
-    for slug, (title, intro, pattern, prefix, extra) in SECTIONS.items():
+    for slug, (title, intro, pattern, prefix) in SECTIONS.items():
         posts = ((*load(p), p.parent.name if p.stem == "index" else p.stem)
                  for p in (ROOT / "content").glob(pattern))
         posts = sorted((post for post in posts if not post[0].get("draft")),
@@ -212,7 +202,7 @@ def build(out: Path) -> None:
             url = f"{prefix}{stem}/"
             date = meta["date"].strftime("%-d %B %Y")
             write(out, f"{url}index.html", f"{meta['title']} · {SITE_NAME}",
-                  f'<h1>{meta["title"]}</h1>\n<p class="date">{date}</p>\n{html}\n{extra}'
+                  f'<h1>{meta["title"]}</h1>\n<p class="date">{date}</p>\n{html}\n'
                   f'<p><a href="{{up}}{slug}/">← {slug}</a></p>')
             for alias in meta.get("aliases", []):
                 redirect(out, f"{alias.strip('/')}/index.html", "{up}" + url)

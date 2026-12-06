@@ -126,18 +126,6 @@ details {
 summary {
   cursor: pointer;
 }
-.subscribe input,
-.subscribe button {
-  font: inherit;
-  padding: 0.25rem 0.5rem;
-  border: 2px solid black;
-  border-radius: 0;
-  background: #fff;
-  margin-top: 0.5rem;
-}
-.subscribe button {
-  cursor: pointer;
-}
 
 @media (max-width: 32rem) {
   main {

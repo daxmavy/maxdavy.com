@@ -4,7 +4,7 @@ date: 2025-07-28
 draft: false
 ---
 
-I have heard it said that good sex can keep someone in a bad relationship; after reading and researching David Graeber’s *Debt* I think much the same can be said of good writing and bad ideas. This book has haunted me for the last few years; I need to exorcise this demon. When I decided to start writing essays, it was my first target, and yet after accumulating twenty thousand words of notes and months of research, I never even started the essay. This is my attempt to put a ghost to rest.
+I have heard it said that good sex can keep someone in a bad relationship; after reading and researching David Graeber’s *Debt* I think much the same can be said of good writing and bad ideas.
 
 I think that there are many problems with the book. However, rather than solely dunking on Graeber for a few thousand words, I will focus on tensions that pull back and forth when I consider his writing: writing as conversational vs structured; atomised and narrow analysis versus an acknowledgement of the world as messy and chaotic; and the relative importance of posing good questions, versus providing accurate answers. Graeber’s willingness to do something very different to much of what I have read before is why it left such an impression on me (and I think so many others). I want to pull on that thread, and discuss what elements I found inspiring.
 
